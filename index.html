@@ -20,7 +20,6 @@
       --text: #F8F8FF;
       --muted: #9394A5;
       --star-on: #FCD34D;
-      --star-off: #374151;
       --radius: 16px;
     }
 
@@ -45,6 +44,30 @@
       pointer-events: none;
       z-index: 0;
     }
+
+    /* ── LANG TOGGLE ── */
+    #lang-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 500;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.15s;
+      font-family: inherit;
+    }
+    #lang-toggle:hover  { background: rgba(255,255,255,0.14); }
+    #lang-toggle:active { transform: scale(0.95); }
 
     /* ── SCREENS ── */
     .screen {
@@ -179,7 +202,7 @@
       border-radius: 14px;
       padding: 14px 10px;
       text-align: center;
-      transition: border-color 0.3s;
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
     .player-score.p1 { border-color: rgba(124,58,237,0.45); }
     .player-score.p2 { border-color: rgba(236,72,153,0.45); }
@@ -195,17 +218,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .player-stars-num {
-      font-size: 2rem;
-      font-weight: 800;
-      line-height: 1;
-    }
+    .player-stars-num { font-size: 2rem; font-weight: 800; line-height: 1; }
     .player-score.p1 .player-stars-num { color: var(--purple-light); }
     .player-score.p2 .player-stars-num { color: var(--pink); }
     .star-unit { font-size: 0.65rem; color: var(--muted); margin-top: 3px; }
     .vs-badge { text-align: center; font-size: 0.8rem; font-weight: 800; color: var(--muted); }
 
-    /* ── SKIP INDICATOR ── */
+    /* ── SKIP BAR ── */
     .skip-bar {
       display: flex;
       align-items: center;
@@ -215,22 +234,11 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
-    .skip-pip {
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      background: var(--gold);
-      transition: background 0.3s;
-    }
+    .skip-pip { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); transition: background 0.3s; }
     .skip-pip.used { background: rgba(255,255,255,0.13); }
 
     /* ── COUNTER ── */
-    .ch-counter {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      min-height: 18px;
-    }
+    .ch-counter { text-align: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; min-height: 18px; }
 
     /* ── CHALLENGE CARD ── */
     .challenge-card {
@@ -266,36 +274,18 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    .ch-text {
-      font-size: 1.18rem;
-      font-weight: 600;
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-    .ch-difficulty {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-    }
+    .ch-text { font-size: 1.18rem; font-weight: 600; line-height: 1.55; margin-bottom: 18px; }
+    .ch-difficulty { display: flex; align-items: center; justify-content: center; gap: 3px; }
     .ch-difficulty .star { font-size: 1.05rem; }
-    .ch-difficulty .diff-label {
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-left: 6px;
-    }
+    .ch-difficulty .diff-label { font-size: 0.73rem; color: var(--muted); margin-left: 6px; }
 
     /* ── EMPTY STATE ── */
-    .empty-state {
-      text-align: center;
-      padding: 40px 24px 32px;
-    }
+    .empty-state { text-align: center; padding: 40px 24px 32px; }
     .empty-state .big-emoji { font-size: 4rem; display: block; margin-bottom: 14px; }
     .empty-state p { color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
 
     /* ── ACTION BUTTONS ── */
     .action-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* ── RATING ── */
     .rating-wrapper { margin-bottom: 18px; }
@@ -320,7 +310,6 @@
     }
     .rating-mini-cat { font-size: 0.72rem; color: var(--purple-light); font-weight: 700; }
     .rating-mini-text { font-size: 0.88rem; color: var(--muted); }
-
     .rating-row {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -328,19 +317,10 @@
       padding: 16px;
       margin-bottom: 12px;
     }
-    .rating-row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+    .rating-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .rating-pname { font-weight: 700; font-size: 1rem; }
     .rating-score-val { font-size: 0.88rem; color: var(--muted); }
-    .stars-input {
-      display: flex;
-      gap: 4px;
-      justify-content: center;
-    }
+    .stars-input { display: flex; gap: 4px; justify-content: center; }
     .stars-input button {
       background: none;
       border: none;
@@ -375,7 +355,7 @@
       animation: slideUp 0.28s cubic-bezier(.22,1,.36,1);
     }
     .modal-title { text-align: center; font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
-    .modal-sub { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; line-height: 1.55; }
+    .modal-sub { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; line-height: 1.55; white-space: pre-line; }
     .approval-row {
       display: flex;
       align-items: center;
@@ -390,7 +370,7 @@
     .approval-btns { display: flex; gap: 8px; }
     .approval-status { font-size: 1rem; font-weight: 700; }
 
-    /* ── BOTTOM END GAME ── */
+    /* ── END AREA ── */
     .end-area { margin-top: auto; padding-top: 20px; }
     .end-divider { border: none; border-top: 1px solid var(--card-border); margin-bottom: 16px; }
 
@@ -416,10 +396,7 @@
       text-align: center;
       transition: border-color 0.3s;
     }
-    .result-card.winner-card {
-      border-color: rgba(245,158,11,0.5);
-      background: rgba(245,158,11,0.07);
-    }
+    .result-card.winner-card { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.07); }
     .result-pname { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
     .result-stars-num { font-size: 2.2rem; font-weight: 800; margin-bottom: 4px; }
     .result-star-label { font-size: 0.72rem; color: var(--muted); }
@@ -470,7 +447,6 @@
     /* ── CONFETTI ── */
     .confetti-piece {
       position: fixed;
-      width: 10px; height: 10px;
       border-radius: 2px;
       animation: confettiFall 2.2s ease-in forwards;
       pointer-events: none;
@@ -484,20 +460,26 @@
 </head>
 <body>
 
+<!-- Language toggle -->
+<button id="lang-toggle" onclick="toggleLang()">
+  <span id="lang-flag">🇩🇪</span>
+  <span id="lang-label">Deutsch</span>
+</button>
+
 <!-- Toast -->
 <div id="toast" class="hidden"></div>
 
 <!-- Skip Modal -->
 <div id="skip-modal" class="modal-overlay hidden">
   <div class="modal-box">
-    <div class="modal-title">⏭️ Pas Geç?</div>
-    <div class="modal-sub" id="modal-sub-text"></div>
+    <div class="modal-title" id="modal-title-el">⏭️</div>
+    <div class="modal-sub"   id="modal-sub-text"></div>
 
     <div class="approval-row">
       <span class="approval-name" id="modal-p1-name"></span>
       <div class="approval-btns" id="modal-p1-btns">
-        <button class="btn btn-success btn-sm" onclick="approveSkip('p1',true)">✓ Evet</button>
-        <button class="btn btn-danger  btn-sm" onclick="approveSkip('p1',false)">✕ Hayır</button>
+        <button class="btn btn-success btn-sm" id="modal-yes-p1" onclick="approveSkip('p1',true)"></button>
+        <button class="btn btn-danger  btn-sm" id="modal-no-p1"  onclick="approveSkip('p1',false)"></button>
       </div>
       <span class="approval-status hidden" id="modal-p1-status"></span>
     </div>
@@ -505,105 +487,91 @@
     <div class="approval-row">
       <span class="approval-name" id="modal-p2-name"></span>
       <div class="approval-btns" id="modal-p2-btns">
-        <button class="btn btn-success btn-sm" onclick="approveSkip('p2',true)">✓ Evet</button>
-        <button class="btn btn-danger  btn-sm" onclick="approveSkip('p2',false)">✕ Hayır</button>
+        <button class="btn btn-success btn-sm" id="modal-yes-p2" onclick="approveSkip('p2',true)"></button>
+        <button class="btn btn-danger  btn-sm" id="modal-no-p2"  onclick="approveSkip('p2',false)"></button>
       </div>
       <span class="approval-status hidden" id="modal-p2-status"></span>
     </div>
 
     <div style="margin-top:16px;">
-      <button class="btn btn-secondary" onclick="closeSkipModal()">İptal</button>
+      <button class="btn btn-secondary" id="modal-cancel-btn" onclick="closeSkipModal()"></button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: Registration
-════════════════════════════════════════════════ -->
+<!-- ════════════════ SCREEN: Registration ════════════════ -->
 <div id="screen-registration" class="screen">
   <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
-    <div class="logo">🏆 Challenge<br>Günü!</div>
-    <p class="subtitle">İki arkadaş · Sonsuz eğlence</p>
+    <div class="logo" id="reg-logo">🏆 Challenge<br>Günü!</div>
+    <p class="subtitle" id="reg-subtitle"></p>
 
     <div class="card" style="margin-bottom:18px;">
       <div class="input-group">
-        <label>⚡ 1. Oyuncu</label>
-        <input type="text" id="p1-input" placeholder="İsim gir…" maxlength="20"
+        <label id="reg-p1-label"></label>
+        <input type="text" id="p1-input" maxlength="20"
                onkeydown="if(event.key==='Enter')document.getElementById('p2-input').focus()" />
       </div>
       <div class="input-group">
-        <label>🔥 2. Oyuncu</label>
-        <input type="text" id="p2-input" placeholder="İsim gir…" maxlength="20"
+        <label id="reg-p2-label"></label>
+        <input type="text" id="p2-input" maxlength="20"
                onkeydown="if(event.key==='Enter')startGame()" />
       </div>
     </div>
 
-    <button class="btn btn-primary" onclick="startGame()" style="font-size:1.1rem; padding:18px;">
-      🎯 Oyuna Başla!
-    </button>
+    <button class="btn btn-primary" id="reg-start-btn" onclick="startGame()"
+            style="font-size:1.1rem; padding:18px;"></button>
 
-    <p style="text-align:center; color:var(--muted); font-size:0.78rem; margin-top:14px;">
-      Önceki oturuma devam etmek için aynı isimleri gir.
-    </p>
+    <p id="reg-hint" style="text-align:center; color:var(--muted); font-size:0.78rem; margin-top:14px;"></p>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: Game
-════════════════════════════════════════════════ -->
+<!-- ════════════════ SCREEN: Game ════════════════ -->
 <div id="screen-game" class="screen hidden">
 
-  <!-- Scoreboard -->
   <div class="scoreboard">
     <div class="player-score p1" id="sc-p1">
-      <div class="player-name-sc" id="sc-p1-name">Oyuncu 1</div>
+      <div class="player-name-sc" id="sc-p1-name"></div>
       <div class="player-stars-num" id="sc-p1-stars">0</div>
-      <div class="star-unit">⭐ yıldız</div>
+      <div class="star-unit" id="sc-star-unit-1"></div>
     </div>
     <div class="vs-badge">VS</div>
     <div class="player-score p2" id="sc-p2">
-      <div class="player-name-sc" id="sc-p2-name">Oyuncu 2</div>
+      <div class="player-name-sc" id="sc-p2-name"></div>
       <div class="player-stars-num" id="sc-p2-stars">0</div>
-      <div class="star-unit">⭐ yıldız</div>
+      <div class="star-unit" id="sc-star-unit-2"></div>
     </div>
   </div>
 
-  <!-- Skip bar -->
   <div class="skip-bar">
-    <span>Pas hakkı:</span>
+    <span id="skip-label-txt"></span>
     <div class="skip-pip" id="sp1"></div>
     <div class="skip-pip" id="sp2"></div>
     <div class="skip-pip" id="sp3"></div>
   </div>
 
-  <!-- Counter -->
   <div class="ch-counter" id="ch-counter"></div>
 
   <!-- Phase: idle -->
   <div id="ph-idle">
     <div class="empty-state">
       <span class="big-emoji">🎲</span>
-      <p>Hazır mısınız?<br>Butona basın, challenge başlasın!</p>
+      <p id="idle-hint"></p>
     </div>
-    <button class="btn btn-primary" onclick="drawChallenge()" style="font-size:1.1rem; padding:18px;">
-      🎯 Challenge Çek!
-    </button>
+    <button class="btn btn-primary" id="draw-btn" onclick="drawChallenge()"
+            style="font-size:1.1rem; padding:18px;"></button>
   </div>
 
   <!-- Phase: challenge -->
   <div id="ph-challenge" class="hidden">
     <div class="challenge-card" id="ch-card">
       <div class="ch-cat-badge" id="ch-cat"></div>
-      <div class="ch-text" id="ch-text-el"></div>
+      <div class="ch-text"      id="ch-text-el"></div>
       <div class="ch-difficulty" id="ch-diff"></div>
     </div>
     <div class="action-stack">
-      <button class="btn btn-success" onclick="showRating()" style="font-size:1.05rem; padding:17px;">
-        ✅ Tamamlandı — Puan Ver
-      </button>
-      <button class="btn btn-secondary" id="skip-btn" onclick="openSkipModal()">
-        ⏭️ Pas Geç
-      </button>
+      <button class="btn btn-success" id="done-btn" onclick="showRating()"
+              style="font-size:1.05rem; padding:17px;"></button>
+      <button class="btn btn-secondary" id="skip-btn" onclick="openSkipModal()"></button>
     </div>
   </div>
 
@@ -611,91 +579,77 @@
   <div id="ph-rating" class="hidden">
     <div class="rating-wrapper">
       <div class="rating-mini-card">
-        <div class="rating-mini-cat" id="rt-cat"></div>
+        <div class="rating-mini-cat"  id="rt-cat"></div>
         <div class="rating-mini-text" id="rt-text"></div>
       </div>
 
-      <div class="rating-section-title">
-        Performansları değerlendir &nbsp;(maks. <span id="rt-max">5</span> ⭐)
-      </div>
+      <div class="rating-section-title" id="rt-section-title"></div>
 
-      <!-- P1 rating -->
       <div class="rating-row">
         <div class="rating-row-head">
-          <span class="rating-pname" id="rt-p1-name"></span>
+          <span class="rating-pname"     id="rt-p1-name"></span>
           <span class="rating-score-val" id="rt-p1-val">— ⭐</span>
         </div>
         <div class="stars-input" id="rt-stars-p1"></div>
       </div>
 
-      <!-- P2 rating -->
       <div class="rating-row">
         <div class="rating-row-head">
-          <span class="rating-pname" id="rt-p2-name"></span>
+          <span class="rating-pname"     id="rt-p2-name"></span>
           <span class="rating-score-val" id="rt-p2-val">— ⭐</span>
         </div>
         <div class="stars-input" id="rt-stars-p2"></div>
       </div>
     </div>
 
-    <button class="btn btn-primary" onclick="saveRating()" style="font-size:1.05rem; padding:17px;">
-      💾 Kaydet ve Devam Et
-    </button>
-    <button class="btn btn-secondary" onclick="cancelRating()" style="margin-top:10px;">
-      ← Geri Dön
-    </button>
+    <button class="btn btn-primary" id="save-btn" onclick="saveRating()"
+            style="font-size:1.05rem; padding:17px;"></button>
+    <button class="btn btn-secondary" id="back-btn" onclick="cancelRating()"
+            style="margin-top:10px;"></button>
   </div>
 
-  <!-- End game -->
   <div class="end-area">
     <hr class="end-divider" />
-    <button class="btn btn-danger" onclick="confirmEnd()">🏁 Günü Bitir</button>
+    <button class="btn btn-danger" id="end-btn" onclick="confirmEnd()"></button>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCREEN: Results
-════════════════════════════════════════════════ -->
+<!-- ════════════════ SCREEN: Results ════════════════ -->
 <div id="screen-results" class="screen hidden">
   <div class="results-winner">
     <span class="trophy-emoji" id="res-trophy">🏆</span>
     <div class="winner-name-txt" id="res-winner"></div>
-    <div class="winner-sub"     id="res-sub"></div>
+    <div class="winner-sub"      id="res-sub"></div>
   </div>
 
   <div class="results-grid">
     <div class="result-card" id="res-card-p1">
-      <div class="result-pname"      id="res-p1-name"></div>
-      <div class="result-stars-num"  id="res-p1-stars"></div>
-      <div class="result-star-label">⭐ yıldız</div>
+      <div class="result-pname"     id="res-p1-name"></div>
+      <div class="result-stars-num" id="res-p1-stars"></div>
+      <div class="result-star-label" id="res-star-label-1"></div>
     </div>
     <div class="result-card" id="res-card-p2">
-      <div class="result-pname"      id="res-p2-name"></div>
-      <div class="result-stars-num"  id="res-p2-stars"></div>
-      <div class="result-star-label">⭐ yıldız</div>
+      <div class="result-pname"     id="res-p2-name"></div>
+      <div class="result-stars-num" id="res-p2-stars"></div>
+      <div class="result-star-label" id="res-star-label-2"></div>
     </div>
   </div>
 
-  <div class="hist-title">Tamamlanan Challenge'lar</div>
+  <div class="hist-title" id="hist-title-el"></div>
   <div class="hist-list" id="hist-list"></div>
 
-  <button class="btn btn-primary" onclick="newGame()" style="margin-top:auto;">
-    🔄 Yeni Oyun Başlat
-  </button>
+  <button class="btn btn-primary" id="new-game-btn" onclick="newGame()"
+          style="margin-top:auto;"></button>
 </div>
 
-<!-- ═══════════════════════════════════════════════
-     SCRIPT
-════════════════════════════════════════════════ -->
+<!-- ════════════════ SCRIPT ════════════════ -->
 <script>
   /* ── Firebase REST ── */
   const DB = 'https://challanges-91384-default-rtdb.europe-west1.firebasedatabase.app';
 
   async function dbGet(path) {
-    try {
-      const r = await fetch(`${DB}/${path}.json`);
-      return await r.json();
-    } catch { return null; }
+    try { const r = await fetch(`${DB}/${path}.json`); return await r.json(); }
+    catch { return null; }
   }
   async function dbSet(path, data) {
     try {
@@ -717,37 +671,257 @@
     } catch { return null; }
   }
 
-  /* ── Challenge Data ── */
+  /* ── Translations ── */
+  const TRANS = {
+    tr: {
+      htmlLang:    'tr',
+      pageTitle:   'Challenge Günü 🏆',
+      logoHTML:    '🏆 Challenge<br>Günü!',
+      subtitle:    'İki arkadaş · Sonsuz eğlence',
+      p1Label:     '⚡ 1. Oyuncu',
+      p2Label:     '🔥 2. Oyuncu',
+      placeholder: 'İsim gir…',
+      startBtn:    '🎯 Oyuna Başla!',
+      resumeHint:  'Önceki oturuma devam etmek için aynı isimleri gir.',
+      starUnit:    '⭐ yıldız',
+      skipLabel:   'Pas hakkı:',
+      idleHint:    'Hazır mısınız?\nButona basın, challenge başlasın!',
+      drawBtn:     '🎯 Challenge Çek!',
+      doneBtn:     '✅ Tamamlandı — Puan Ver',
+      skipBtn:     '⏭️ Pas Geç',
+      saveBtn:     '💾 Kaydet ve Devam Et',
+      backBtn:     '← Geri Dön',
+      endBtn:      '🏁 Günü Bitir',
+      modalTitle:  '⏭️ Pas Geç?',
+      modalYes:    '✓ Evet',
+      modalNo:     '✕ Hayır',
+      modalCancel: 'İptal',
+      approved:    '✅ Onayladı',
+      rejected:    '❌ Reddetti',
+      histTitle:   "Tamamlanan Challenge'lar",
+      newGameBtn:  '🔄 Yeni Oyun Başlat',
+      noHistory:   'Challenge tamamlanmadı',
+      resultStars: '⭐ yıldız',
+      confirmEnd:  'Günü bitirmek istediğinizden emin misiniz?',
+      langFlag:    '🇩🇪',
+      langLabel:   'Deutsch',
+      // dynamic strings
+      rateTitle:   (max) => `Performansları değerlendir &nbsp;(maks. ${max} ⭐)`,
+      diffLabel:   (n)   => `Maks. ${n} yıldız`,
+      counter:     (done, left) => `${done} tamamlandı · ${left} challenge kaldı`,
+      modalSub:    (n)   => `${n} pas hakkınız kaldı.\nHer iki oyuncu da onaylamalı.`,
+      skipDone:    (n)   => `Pas geçildi! ${n} hak kaldı.`,
+      saved:       (p1, p2) => `Kaydedildi! +${p1}⭐ / +${p2}⭐`,
+      winSub:      (n)   => `${n} yıldızla şampiyonluk kazandı! 🎉`,
+      drawWinner:  'Berabere!',
+      drawSub:     (n)   => `İki oyuncu da ${n} yıldız topladı.`,
+      // toasts
+      toastBothNames: 'Her iki ismi de girin!',
+      toastDiffNames: 'İsimler farklı olmalı!',
+      toastResume:    'Önceki oyun devam ediyor! 🔄',
+      toastAllDone:   'Tüm challengelar tamamlandı! 🎉',
+      toastNeedStar:  'En az birine yıldız ver!',
+      toastNoSkips:   'Pas hakkınız kalmadı!',
+      toastSkipRef:   'Pas reddedildi, challenge devam ediyor!',
+    },
+    de: {
+      htmlLang:    'de',
+      pageTitle:   'Challenge Tag 🏆',
+      logoHTML:    '🏆 Challenge<br>Tag!',
+      subtitle:    'Zwei Freunde · Unendlich Spaß',
+      p1Label:     '⚡ Spieler 1',
+      p2Label:     '🔥 Spieler 2',
+      placeholder: 'Name eingeben…',
+      startBtn:    '🎯 Spiel starten!',
+      resumeHint:  'Gleiche Namen eingeben, um das vorherige Spiel fortzusetzen.',
+      starUnit:    '⭐ Sterne',
+      skipLabel:   'Passen:',
+      idleHint:    'Bereit?\nDrück den Knopf und los geht\'s!',
+      drawBtn:     '🎯 Challenge ziehen!',
+      doneBtn:     '✅ Geschafft — Punkte vergeben',
+      skipBtn:     '⏭️ Passen',
+      saveBtn:     '💾 Speichern & weiter',
+      backBtn:     '← Zurück',
+      endBtn:      '🏁 Tag beenden',
+      modalTitle:  '⏭️ Passen?',
+      modalYes:    '✓ Ja',
+      modalNo:     '✕ Nein',
+      modalCancel: 'Abbrechen',
+      approved:    '✅ Zugestimmt',
+      rejected:    '❌ Abgelehnt',
+      histTitle:   'Abgeschlossene Challenges',
+      newGameBtn:  '🔄 Neues Spiel starten',
+      noHistory:   'Keine Challenge abgeschlossen',
+      resultStars: '⭐ Sterne',
+      confirmEnd:  'Möchtest du den Tag wirklich beenden?',
+      langFlag:    '🇹🇷',
+      langLabel:   'Türkçe',
+      // dynamic strings
+      rateTitle:   (max) => `Leistungen bewerten &nbsp;(max. ${max} ⭐)`,
+      diffLabel:   (n)   => `Max. ${n} Sterne`,
+      counter:     (done, left) => `${done} abgeschlossen · ${left} verbleibend`,
+      modalSub:    (n)   => `Noch ${n} Passmöglichkeit${n !== 1 ? 'en' : ''} übrig.\nBeide Spieler müssen zustimmen.`,
+      skipDone:    (n)   => `Gepasst! Noch ${n} übrig.`,
+      saved:       (p1, p2) => `Gespeichert! +${p1}⭐ / +${p2}⭐`,
+      winSub:      (n)   => `Gewonnen mit ${n} Sternen! 🎉`,
+      drawWinner:  'Unentschieden!',
+      drawSub:     (n)   => `Beide Spieler haben ${n} Sterne gesammelt.`,
+      // toasts
+      toastBothNames: 'Bitte beide Namen eingeben!',
+      toastDiffNames: 'Die Namen müssen unterschiedlich sein!',
+      toastResume:    'Vorheriges Spiel wird fortgesetzt! 🔄',
+      toastAllDone:   'Alle Challenges abgeschlossen! 🎉',
+      toastNeedStar:  'Mindestens einem Spieler Sterne geben!',
+      toastNoSkips:   'Keine Passmöglichkeiten mehr!',
+      toastSkipRef:   'Passen abgelehnt, Challenge geht weiter!',
+    }
+  };
+
+  let lang = localStorage.getItem('cg_lang') || 'tr';
+  const t = (key, ...args) => {
+    const v = TRANS[lang][key];
+    return typeof v === 'function' ? v(...args) : v;
+  };
+
+  function applyLang() {
+    const L = TRANS[lang];
+    document.documentElement.lang = L.htmlLang;
+    document.title = L.pageTitle;
+
+    // Lang toggle
+    document.getElementById('lang-flag').textContent  = L.langFlag;
+    document.getElementById('lang-label').textContent = L.langLabel;
+
+    // Registration
+    document.getElementById('reg-logo').innerHTML     = L.logoHTML;
+    document.getElementById('reg-subtitle').textContent = L.subtitle;
+    document.getElementById('reg-p1-label').textContent = L.p1Label;
+    document.getElementById('reg-p2-label').textContent = L.p2Label;
+    document.getElementById('p1-input').placeholder   = L.placeholder;
+    document.getElementById('p2-input').placeholder   = L.placeholder;
+    document.getElementById('reg-start-btn').textContent = L.startBtn;
+    document.getElementById('reg-hint').textContent   = L.resumeHint;
+
+    // Game - static labels
+    document.getElementById('sc-star-unit-1').textContent = L.starUnit;
+    document.getElementById('sc-star-unit-2').textContent = L.starUnit;
+    document.getElementById('skip-label-txt').textContent = L.skipLabel;
+    document.getElementById('idle-hint').innerHTML    = L.idleHint.replace('\n', '<br>');
+    document.getElementById('draw-btn').textContent   = L.drawBtn;
+    document.getElementById('done-btn').textContent   = L.doneBtn;
+    document.getElementById('skip-btn').textContent   = L.skipBtn;
+    document.getElementById('save-btn').textContent   = L.saveBtn;
+    document.getElementById('back-btn').textContent   = L.backBtn;
+    document.getElementById('end-btn').textContent    = L.endBtn;
+
+    // Modal
+    document.getElementById('modal-title-el').textContent  = L.modalTitle;
+    document.getElementById('modal-yes-p1').textContent    = L.modalYes;
+    document.getElementById('modal-no-p1').textContent     = L.modalNo;
+    document.getElementById('modal-yes-p2').textContent    = L.modalYes;
+    document.getElementById('modal-no-p2').textContent     = L.modalNo;
+    document.getElementById('modal-cancel-btn').textContent = L.modalCancel;
+
+    // Results
+    document.getElementById('hist-title-el').textContent    = L.histTitle;
+    document.getElementById('new-game-btn').textContent     = L.newGameBtn;
+    document.getElementById('res-star-label-1').textContent = L.resultStars;
+    document.getElementById('res-star-label-2').textContent = L.resultStars;
+  }
+
+  function toggleLang() {
+    lang = lang === 'tr' ? 'de' : 'tr';
+    localStorage.setItem('cg_lang', lang);
+    applyLang();
+    // Re-render current screen if in game/results
+    if (!document.getElementById('screen-game').classList.contains('hidden')) renderGame();
+    if (!document.getElementById('screen-results').classList.contains('hidden')) renderResults();
+  }
+
+  /* ── Challenge Data (TR + DE) ── */
   const CHALLENGES = [
-    // Hareket & Poz 💃
-    { id:1,  cat:'Hareket & Poz', emoji:'💃', text:'Duo/mirror pozu çekmek ve birini seçmek',                              diff:3 },
-    { id:2,  cat:'Hareket & Poz', emoji:'💃', text:'En iyi TikTok dansını öğrenip videolamak',                             diff:5 },
-    { id:3,  cat:'Hareket & Poz', emoji:'💃', text:'30 saniye donmuş heykel gibi durmak (diğeri güldürmeye çalışır)',      diff:3 },
-    { id:4,  cat:'Hareket & Poz', emoji:'💃', text:'Yavaş çekim yürüyüş videosu çekmek',                                  diff:3 },
-    { id:5,  cat:'Hareket & Poz', emoji:'💃', text:'Birbirinin hareketlerini ayna gibi taklit etmek',                      diff:4 },
-    // Ses & Müzik 🎵
-    { id:6,  cat:'Ses & Müzik',   emoji:'🎵', text:'Tatil için şarkı uydurmak (kötü olması bonus puan!)',                  diff:5 },
-    { id:7,  cat:'Ses & Müzik',   emoji:'🎵', text:"Sadece tek sesliyle (örn. sadece 'a' sesiyle) konuşmak",               diff:4 },
-    { id:8,  cat:'Ses & Müzik',   emoji:'🎵', text:'Bir şarkıyı ağız içinde mırıldatarak diğerinin tahmin etmesi',        diff:3 },
-    { id:9,  cat:'Ses & Müzik',   emoji:'🎵', text:'Sesi kısık film/çizgi film karakteri taklidi yapmak',                 diff:4 },
-    { id:10, cat:'Ses & Müzik',   emoji:'🎵', text:'Etraftaki seslerle beat box yapmak',                                  diff:5 },
-    // Yaratıcı 🎨
-    { id:11, cat:'Yaratıcı',      emoji:'🎨', text:'10 dakikada etraftaki malzemelerle bir şey icat etmek',               diff:5 },
-    { id:12, cat:'Yaratıcı',      emoji:'🎨', text:'Birbirini karikatür çizmek',                                          diff:4 },
-    { id:13, cat:'Yaratıcı',      emoji:'🎨', text:'Kamerayı açık bırakıp kısa film çekmek',                              diff:5 },
-    { id:14, cat:'Yaratıcı',      emoji:'🎨', text:'Tatil günlüğü çizgi roman olarak çizmek',                             diff:5 },
-    { id:15, cat:'Yaratıcı',      emoji:'🎨', text:'Etraftaki 5 eşyayla hikaye uydurmak',                                 diff:4 },
-    // Bilgi & Hafıza 🧠
-    { id:16, cat:'Bilgi & Hafıza',emoji:'🧠', text:'Kim daha hızlı 20 ülke başkenti sayar',                               diff:4 },
-    { id:17, cat:'Bilgi & Hafıza',emoji:'🧠', text:'1 dakikada kaç tane hayvan adı sayılabilir',                          diff:3 },
-    { id:18, cat:'Bilgi & Hafıza',emoji:'🧠', text:'Birinin tarif ettiği şeyi diğerinin gözleri kapalı çizmesi',          diff:3 },
-    { id:19, cat:'Bilgi & Hafıza',emoji:'🧠', text:'Geçen tatilden en fazla detayı kim hatırlar',                          diff:4 },
-    // Dışarıda / Çevrede 🌿
-    { id:20, cat:'Dışarıda',      emoji:'🌿', text:'Etrafta en ilginç şekli bulmak (bulut, taş, ağaç)',                   diff:3 },
-    { id:21, cat:'Dışarıda',      emoji:'🌿', text:'Fotoğraf yarışması: en komik nesne',                                  diff:3 },
-    { id:22, cat:'Dışarıda',      emoji:'🌿', text:"5 adımda yabancıya 'merhaba' demek için bahane bulmak",               diff:4 },
-    { id:23, cat:'Dışarıda',      emoji:'🌿', text:'Flip flop (terlikle) en uzun mesafeye fırlatmak',                     diff:3 },
+    // Hareket & Poz / Bewegung & Pose 💃
+    { id:1,  cat:'Hareket & Poz', catDE:'Bewegung & Pose', emoji:'💃',
+      text:'Duo/mirror pozu çekmek ve birini seçmek',
+      textDE:'Ein Spiegel-Foto zu zweit machen und eines auswählen', diff:3 },
+    { id:2,  cat:'Hareket & Poz', catDE:'Bewegung & Pose', emoji:'💃',
+      text:'En iyi TikTok dansını öğrenip videolamak',
+      textDE:'Den besten TikTok-Tanz lernen und filmen', diff:5 },
+    { id:3,  cat:'Hareket & Poz', catDE:'Bewegung & Pose', emoji:'💃',
+      text:'30 saniye donmuş heykel gibi durmak (diğeri güldürmeye çalışır)',
+      textDE:'30 Sekunden wie eine eingefrorene Statue stehen (der andere versucht zu lachen)', diff:3 },
+    { id:4,  cat:'Hareket & Poz', catDE:'Bewegung & Pose', emoji:'💃',
+      text:'Yavaş çekim yürüyüş videosu çekmek',
+      textDE:'Ein Zeitlupen-Spaziergang-Video drehen', diff:3 },
+    { id:5,  cat:'Hareket & Poz', catDE:'Bewegung & Pose', emoji:'💃',
+      text:'Birbirinin hareketlerini ayna gibi taklit etmek',
+      textDE:'Die Bewegungen des anderen wie ein Spiegel nachahmen', diff:4 },
+
+    // Ses & Müzik / Klang & Musik 🎵
+    { id:6,  cat:'Ses & Müzik', catDE:'Klang & Musik', emoji:'🎵',
+      text:'Tatil için şarkı uydurmak (kötü olması bonus puan!)',
+      textDE:'Ein Urlaubslied erfinden (schlechte Qualität = Bonuspunkte!)', diff:5 },
+    { id:7,  cat:'Ses & Müzik', catDE:'Klang & Musik', emoji:'🎵',
+      text:"Sadece tek sesliyle (örn. sadece 'a' sesiyle) konuşmak",
+      textDE:"Nur mit einem Vokal sprechen (z. B. nur mit 'a')", diff:4 },
+    { id:8,  cat:'Ses & Müzik', catDE:'Klang & Musik', emoji:'🎵',
+      text:'Bir şarkıyı ağız içinde mırıldatarak diğerinin tahmin etmesi',
+      textDE:'Ein Lied summen und der andere muss es erraten', diff:3 },
+    { id:9,  cat:'Ses & Müzik', catDE:'Klang & Musik', emoji:'🎵',
+      text:'Sesi kısık film/çizgi film karakteri taklidi yapmak',
+      textDE:'Eine Film- oder Zeichentrickfigur mit verstellter Stimme imitieren', diff:4 },
+    { id:10, cat:'Ses & Müzik', catDE:'Klang & Musik', emoji:'🎵',
+      text:'Etraftaki seslerle beat box yapmak',
+      textDE:'Mit Geräuschen aus der Umgebung Beatbox machen', diff:5 },
+
+    // Yaratıcı / Kreativ 🎨
+    { id:11, cat:'Yaratıcı', catDE:'Kreativ', emoji:'🎨',
+      text:'10 dakikada etraftaki malzemelerle bir şey icat etmek',
+      textDE:'In 10 Minuten aus Materialien der Umgebung etwas erfinden', diff:5 },
+    { id:12, cat:'Yaratıcı', catDE:'Kreativ', emoji:'🎨',
+      text:'Birbirini karikatür çizmek',
+      textDE:'Den anderen als Karikatur zeichnen', diff:4 },
+    { id:13, cat:'Yaratıcı', catDE:'Kreativ', emoji:'🎨',
+      text:'Kamerayı açık bırakıp kısa film çekmek',
+      textDE:'Mit laufender Kamera einen Kurzfilm drehen', diff:5 },
+    { id:14, cat:'Yaratıcı', catDE:'Kreativ', emoji:'🎨',
+      text:'Tatil günlüğü çizgi roman olarak çizmek',
+      textDE:'Das Urlaubstagebuch als Comic zeichnen', diff:5 },
+    { id:15, cat:'Yaratıcı', catDE:'Kreativ', emoji:'🎨',
+      text:'Etraftaki 5 eşyayla hikaye uydurmak',
+      textDE:'Mit 5 Gegenständen aus der Umgebung eine Geschichte erfinden', diff:4 },
+
+    // Bilgi & Hafıza / Wissen & Gedächtnis 🧠
+    { id:16, cat:'Bilgi & Hafıza', catDE:'Wissen & Gedächtnis', emoji:'🧠',
+      text:'Kim daha hızlı 20 ülke başkenti sayar',
+      textDE:'Wer nennt schneller 20 Hauptstädte der Welt', diff:4 },
+    { id:17, cat:'Bilgi & Hafıza', catDE:'Wissen & Gedächtnis', emoji:'🧠',
+      text:'1 dakikada kaç tane hayvan adı sayılabilir',
+      textDE:'Wie viele Tiernamen kann man in 1 Minute nennen', diff:3 },
+    { id:18, cat:'Bilgi & Hafıza', catDE:'Wissen & Gedächtnis', emoji:'🧠',
+      text:'Birinin tarif ettiği şeyi diğerinin gözleri kapalı çizmesi',
+      textDE:'Etwas beschreiben, während der andere es mit geschlossenen Augen zeichnet', diff:3 },
+    { id:19, cat:'Bilgi & Hafıza', catDE:'Wissen & Gedächtnis', emoji:'🧠',
+      text:'Geçen tatilden en fazla detayı kim hatırlar',
+      textDE:'Wer erinnert sich an die meisten Details aus dem letzten Urlaub', diff:4 },
+
+    // Dışarıda / Draußen 🌿
+    { id:20, cat:'Dışarıda', catDE:'Draußen', emoji:'🌿',
+      text:'Etrafta en ilginç şekli bulmak (bulut, taş, ağaç)',
+      textDE:'Die interessanteste Form in der Umgebung finden (Wolken, Steine, Bäume)', diff:3 },
+    { id:21, cat:'Dışarıda', catDE:'Draußen', emoji:'🌿',
+      text:'Fotoğraf yarışması: en komik nesne',
+      textDE:'Fotowettbewerb: lustigster Gegenstand', diff:3 },
+    { id:22, cat:'Dışarıda', catDE:'Draußen', emoji:'🌿',
+      text:"5 adımda yabancıya 'merhaba' demek için bahane bulmak",
+      textDE:"In 5 Schritten einen Vorwand finden, um einen Fremden zu grüßen", diff:4 },
+    { id:23, cat:'Dışarıda', catDE:'Draußen', emoji:'🌿',
+      text:'Flip flop (terlikle) en uzun mesafeye fırlatmak',
+      textDE:'Flip-Flops so weit wie möglich werfen', diff:3 },
   ];
+
+  function chText(c)  { return lang === 'de' ? c.textDE : c.text; }
+  function chCat(c)   { return lang === 'de' ? c.catDE  : c.cat;  }
 
   /* ── App State ── */
   let S = {
@@ -755,53 +929,49 @@
     p1: { name:'', stars:0 },
     p2: { name:'', stars:0 },
     skipsLeft: 3,
-    current: null,       // challenge object
-    phase: 'idle',       // idle | challenge | rating
+    current: null,
+    phase: 'idle',
     skipApproval: { p1:null, p2:null },
     usedIds: [],
     history: [],
-    rtP1: 0, rtP2: 0,   // temp rating values
+    rtP1: 0, rtP2: 0,
   };
 
-  /* ── Screen helpers ── */
-  const screens = ['screen-registration','screen-game','screen-results'];
+  /* ── Screens / phases ── */
+  const SCREENS = ['screen-registration','screen-game','screen-results'];
   function showScreen(id) {
-    screens.forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
+    SCREENS.forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
   }
-
-  const phases = ['ph-idle','ph-challenge','ph-rating'];
+  const PHASES = ['ph-idle','ph-challenge','ph-rating'];
   function showPhase(p) {
-    phases.forEach(ph => document.getElementById(ph).classList.toggle('hidden', ph !== `ph-${p}`));
+    PHASES.forEach(ph => document.getElementById(ph).classList.toggle('hidden', ph !== `ph-${p}`));
   }
 
   /* ── Persist ── */
   async function persist() {
     if (!S.sessionId) return;
-    const d = { ...S, rtP1:0, rtP2:0 };
-    await dbSet(`sessions/${S.sessionId}`, d);
+    await dbSet(`sessions/${S.sessionId}`, { ...S, rtP1:0, rtP2:0 });
   }
 
-  /* ── Start ── */
+  /* ── Start game ── */
   async function startGame() {
     const p1 = document.getElementById('p1-input').value.trim();
     const p2 = document.getElementById('p2-input').value.trim();
-    if (!p1 || !p2) { showToast('Her iki ismi de girin!', true); return; }
-    if (p1.toLowerCase() === p2.toLowerCase()) { showToast('İsimler farklı olmalı!', true); return; }
+    if (!p1 || !p2) { showToast(t('toastBothNames'), true); return; }
+    if (p1.toLowerCase() === p2.toLowerCase()) { showToast(t('toastDiffNames'), true); return; }
 
-    // Try resume
     const savedId = localStorage.getItem('cg_session');
     if (savedId) {
       const saved = await dbGet(`sessions/${savedId}`);
       if (saved && saved.phase !== 'finished' &&
           saved.p1?.name === p1 && saved.p2?.name === p2) {
         S = { ...saved, rtP1:0, rtP2:0 };
-        showToast('Önceki oyun devam ediyor! 🔄');
+        showToast(t('toastResume'));
         renderGame();
         return;
       }
     }
 
-    // New session
     S = {
       sessionId: null,
       p1: { name: p1, stars: 0 },
@@ -826,10 +996,7 @@
   /* ── Draw challenge ── */
   function drawChallenge() {
     const avail = CHALLENGES.filter(c => !S.usedIds.includes(c.id));
-    if (!avail.length) {
-      showToast('Tüm challengelar tamamlandı! 🎉');
-      return;
-    }
+    if (!avail.length) { showToast(t('toastAllDone')); return; }
     S.current = avail[Math.floor(Math.random() * avail.length)];
     S.phase = 'challenge';
     renderGame();
@@ -838,8 +1005,7 @@
 
   /* ── Rating ── */
   function showRating() {
-    S.phase = 'rating';
-    S.rtP1 = 0; S.rtP2 = 0;
+    S.phase = 'rating'; S.rtP1 = 0; S.rtP2 = 0;
     renderGame();
   }
   function cancelRating() {
@@ -853,29 +1019,25 @@
     document.getElementById(`rt-${player}-val`).textContent = `${val} ⭐`;
   }
   async function saveRating() {
-    if (S.rtP1 === 0 && S.rtP2 === 0) { showToast('En az birine yıldız ver!', true); return; }
+    if (S.rtP1 === 0 && S.rtP2 === 0) { showToast(t('toastNeedStar'), true); return; }
     S.p1.stars += S.rtP1;
     S.p2.stars += S.rtP2;
     S.history.push({ ch: S.current, p1: S.rtP1, p2: S.rtP2 });
     S.usedIds.push(S.current.id);
-    S.current = null;
-    S.phase = 'idle';
-    S.rtP1 = 0; S.rtP2 = 0;
+    const last = S.history.at(-1);
+    S.current = null; S.phase = 'idle'; S.rtP1 = 0; S.rtP2 = 0;
     await persist();
     renderGame();
-    showToast(`Kaydedildi! +${S.history.at(-1).p1}⭐ / +${S.history.at(-1).p2}⭐`);
+    showToast(t('saved', last.p1, last.p2));
   }
 
   /* ── Skip modal ── */
   function openSkipModal() {
-    if (S.skipsLeft <= 0) { showToast('Pas hakkınız kalmadı!', true); return; }
+    if (S.skipsLeft <= 0) { showToast(t('toastNoSkips'), true); return; }
     S.skipApproval = { p1:null, p2:null };
-
     document.getElementById('modal-p1-name').textContent = S.p1.name;
     document.getElementById('modal-p2-name').textContent = S.p2.name;
-    document.getElementById('modal-sub-text').textContent =
-      `${S.skipsLeft} pas hakkınız kaldı.\nHer iki oyuncu da onaylamalı.`;
-
+    document.getElementById('modal-sub-text').textContent = t('modalSub', S.skipsLeft);
     ['p1','p2'].forEach(p => {
       document.getElementById(`modal-${p}-btns`).classList.remove('hidden');
       document.getElementById(`modal-${p}-status`).classList.add('hidden');
@@ -890,7 +1052,7 @@
     document.getElementById(`modal-${player}-btns`).classList.add('hidden');
     const st = document.getElementById(`modal-${player}-status`);
     st.classList.remove('hidden');
-    st.textContent = yes ? '✅ Onayladı' : '❌ Reddetti';
+    st.textContent = yes ? t('approved') : t('rejected');
 
     const { p1, p2 } = S.skipApproval;
     if (p1 !== null && p2 !== null) {
@@ -898,13 +1060,11 @@
         closeSkipModal();
         if (p1 && p2) {
           S.skipsLeft--;
-          S.current = null;
-          S.phase = 'idle';
-          persist();
-          renderGame();
-          showToast(`Pas geçildi! ${S.skipsLeft} hak kaldı.`);
+          S.current = null; S.phase = 'idle';
+          persist(); renderGame();
+          showToast(t('skipDone', S.skipsLeft));
         } else {
-          showToast('Pas reddedildi, challenge devam ediyor!', true);
+          showToast(t('toastSkipRef'), true);
         }
       }, 700);
     }
@@ -912,7 +1072,7 @@
 
   /* ── End game ── */
   function confirmEnd() {
-    if (confirm('Günü bitirmek istediğinizden emin misiniz?')) endGame();
+    if (confirm(t('confirmEnd'))) endGame();
   }
   async function endGame() {
     S.phase = 'finished';
@@ -929,32 +1089,23 @@
 
   /* ── Render game ── */
   function renderGame() {
-    // Scoreboard
     document.getElementById('sc-p1-name').textContent  = S.p1.name;
     document.getElementById('sc-p2-name').textContent  = S.p2.name;
     document.getElementById('sc-p1-stars').textContent = S.p1.stars;
     document.getElementById('sc-p2-stars').textContent = S.p2.stars;
 
-    // Leading highlight
-    const p1sc = document.getElementById('sc-p1');
-    const p2sc = document.getElementById('sc-p2');
-    p1sc.classList.toggle('leading', S.p1.stars > 0 && S.p1.stars > S.p2.stars);
-    p2sc.classList.toggle('leading', S.p2.stars > 0 && S.p2.stars > S.p1.stars);
+    document.getElementById('sc-p1').classList.toggle('leading', S.p1.stars > 0 && S.p1.stars > S.p2.stars);
+    document.getElementById('sc-p2').classList.toggle('leading', S.p2.stars > 0 && S.p2.stars > S.p1.stars);
 
-    // Skip pips
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= 3; i++)
       document.getElementById(`sp${i}`).classList.toggle('used', i > S.skipsLeft);
-    }
 
-    // Skip button state
-    const skipBtn = document.getElementById('skip-btn');
-    if (skipBtn) skipBtn.disabled = S.skipsLeft <= 0;
+    document.getElementById('skip-btn').disabled = S.skipsLeft <= 0;
 
-    // Counter
     const done = S.usedIds.length;
     const left = CHALLENGES.length - done;
     document.getElementById('ch-counter').textContent =
-      done > 0 ? `${done} tamamlandı · ${left} challenge kaldı` : '';
+      done > 0 ? t('counter', done, left) : '';
 
     showScreen('screen-game');
     showPhase(S.phase === 'idle' ? 'idle' : S.phase === 'challenge' ? 'challenge' : 'rating');
@@ -965,8 +1116,8 @@
 
   function renderChallengeCard() {
     const c = S.current;
-    document.getElementById('ch-cat').textContent = `${c.emoji} ${c.cat}`;
-    document.getElementById('ch-text-el').textContent = c.text;
+    document.getElementById('ch-cat').textContent     = `${c.emoji} ${chCat(c)}`;
+    document.getElementById('ch-text-el').textContent = chText(c);
     const diffEl = document.getElementById('ch-diff');
     diffEl.innerHTML = '';
     for (let i = 1; i <= 5; i++) {
@@ -978,15 +1129,15 @@
     }
     const lbl = document.createElement('span');
     lbl.className = 'diff-label';
-    lbl.textContent = `Maks. ${c.diff} yıldız`;
+    lbl.textContent = t('diffLabel', c.diff);
     diffEl.appendChild(lbl);
   }
 
   function renderRatingUI() {
     const c = S.current;
-    document.getElementById('rt-cat').textContent  = `${c.emoji} ${c.cat}`;
-    document.getElementById('rt-text').textContent = c.text;
-    document.getElementById('rt-max').textContent  = c.diff;
+    document.getElementById('rt-cat').textContent  = `${c.emoji} ${chCat(c)}`;
+    document.getElementById('rt-text').textContent = chText(c);
+    document.getElementById('rt-section-title').innerHTML = t('rateTitle', c.diff);
     document.getElementById('rt-p1-name').textContent = S.p1.name;
     document.getElementById('rt-p2-name').textContent = S.p2.name;
     document.getElementById('rt-p1-val').textContent  = '— ⭐';
@@ -1014,38 +1165,39 @@
     let trophy, winner, sub;
 
     if (p1s > p2s) {
-      trophy = '🏆'; winner = S.p1.name; sub = `${p1s} yıldızla şampiyonluk kazandı! 🎉`;
+      trophy = '🏆'; winner = S.p1.name; sub = t('winSub', p1s);
       document.getElementById('res-card-p1').classList.add('winner-card');
       document.getElementById('res-card-p2').classList.remove('winner-card');
       launchConfetti();
     } else if (p2s > p1s) {
-      trophy = '🏆'; winner = S.p2.name; sub = `${p2s} yıldızla şampiyonluk kazandı! 🎉`;
+      trophy = '🏆'; winner = S.p2.name; sub = t('winSub', p2s);
       document.getElementById('res-card-p2').classList.add('winner-card');
       document.getElementById('res-card-p1').classList.remove('winner-card');
       launchConfetti();
     } else {
-      trophy = '🤝'; winner = 'Berabere!'; sub = `İki oyuncu da ${p1s} yıldız topladı.`;
+      trophy = '🤝'; winner = t('drawWinner'); sub = t('drawSub', p1s);
       document.getElementById('res-card-p1').classList.remove('winner-card');
       document.getElementById('res-card-p2').classList.remove('winner-card');
     }
 
-    document.getElementById('res-trophy').textContent  = trophy;
-    document.getElementById('res-winner').textContent  = winner;
-    document.getElementById('res-sub').textContent     = sub;
-    document.getElementById('res-p1-name').textContent = S.p1.name;
-    document.getElementById('res-p2-name').textContent = S.p2.name;
+    document.getElementById('res-trophy').textContent   = trophy;
+    document.getElementById('res-winner').textContent   = winner;
+    document.getElementById('res-sub').textContent      = sub;
+    document.getElementById('res-p1-name').textContent  = S.p1.name;
+    document.getElementById('res-p2-name').textContent  = S.p2.name;
     document.getElementById('res-p1-stars').textContent = p1s;
     document.getElementById('res-p2-stars').textContent = p2s;
 
     const hl = document.getElementById('hist-list');
     hl.innerHTML = '';
     if (!S.history.length) {
-      hl.innerHTML = '<div style="color:var(--muted);text-align:center;padding:14px;">Challenge tamamlanmadı</div>';
+      hl.innerHTML = `<div style="color:var(--muted);text-align:center;padding:14px;">${t('noHistory')}</div>`;
     } else {
       S.history.forEach(h => {
+        const txt = chText(h.ch);
+        const short = txt.length > 42 ? txt.slice(0, 42) + '…' : txt;
         const d = document.createElement('div');
         d.className = 'hist-item';
-        const short = h.ch.text.length > 42 ? h.ch.text.slice(0, 42) + '…' : h.ch.text;
         d.innerHTML = `
           <span class="hist-text">${h.ch.emoji} ${short}</span>
           <span class="hist-scores">
@@ -1066,33 +1218,31 @@
       const el = document.createElement('div');
       el.className = 'confetti-piece';
       el.style.cssText = `
-        left:${Math.random()*100}vw;
-        top:-16px;
+        left:${Math.random()*100}vw; top:-16px;
         background:${colors[Math.floor(Math.random()*colors.length)]};
-        width:${6+Math.random()*8}px;
-        height:${6+Math.random()*8}px;
+        width:${6+Math.random()*8}px; height:${6+Math.random()*8}px;
         border-radius:${Math.random()>.5?'50%':'3px'};
         animation-delay:${Math.random()*1.2}s;
-        animation-duration:${1.8+Math.random()*1.2}s;
-      `;
+        animation-duration:${1.8+Math.random()*1.2}s;`;
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 3500);
     }
   }
 
   /* ── Toast ── */
-  let _toastTimer = null;
+  let _tt = null;
   function showToast(msg, err = false) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.toggle('err', err);
     el.classList.remove('hidden');
-    if (_toastTimer) clearTimeout(_toastTimer);
-    _toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    if (_tt) clearTimeout(_tt);
+    _tt = setTimeout(() => el.classList.add('hidden'), 2600);
   }
 
   /* ── Init ── */
   async function init() {
+    applyLang();
     const savedId = localStorage.getItem('cg_session');
     if (savedId) {
       const saved = await dbGet(`sessions/${savedId}`);
